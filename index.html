@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kin Blvd"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icones/icone-apple-180.png"><link rel="icon" type="image/png" href="icones/icone-192.png">
 <title>Kin Boulevard</title>
 <meta name="claude:search" content="Jeu 3D en monde ouvert sur la vie quotidienne à Kinshasa : se lever à Lemba, trouver à manger, prendre le bus avec le receveur, travailler à Gombe, rentrer avant que le transport coûte trop cher, gérer son argent, son loyer et ses dettes. Jouable au clavier ou au tactile sur téléphone.">
 <style>
@@ -73,11 +74,13 @@ button.s{background:#ffffff22;color:#fff}button.s:hover{background:#ffffff38}but
 .pan table{font-size:16px;border-spacing:0 4px;margin:6px 0 12px}.pan td:first-child{padding-right:16px;white-space:nowrap;color:var(--or);font-weight:700}.pan td{vertical-align:top}
 .tc .pc{display:none}.mob{display:none}.tc .mob{display:table-row}
 input[type=text]{font-family:inherit;font-weight:700;font-size:20px;width:min(300px,100%);padding:10px 12px;border-radius:6px;border:0;background:#fff;color:#111;-webkit-user-select:text;user-select:text}
+#inst{display:none}.inst #inst{display:block}
+#maj{display:none;position:fixed;z-index:5;margin:0;top:calc(14px + var(--st));right:calc(14px + var(--sr));background:var(--vert);color:#0d1420;text-align:left;line-height:1.2}#maj small{display:block;font-weight:400;font-size:15px}.maj:not(.play) #maj{display:block}
 label{display:block;font-size:16px;margin:8px 0 4px}input[type=range]{width:240px;accent-color:var(--or);touch-action:none}
 #rot{position:fixed;inset:0;background:#0d1420f4;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:20px;gap:18px}
 #rot svg{width:90px;height:90px;fill:none;stroke:var(--or);stroke-width:1.5}
 @media(orientation:portrait) and (max-width:700px){.tc:not(.vert) #rot{display:flex}.tc.dlg.libre #dlg,.tc.gau.dlg.libre #dlg{left:0;right:0;padding:0 10px;bottom:calc(172px + var(--sb))}#tl{width:96px}#map{width:96px;height:96px}#tc{top:calc(140px + var(--st));max-width:92vw}#bas{bottom:calc(270px + var(--sb));width:90vw}.ov{background:#0d1420e4}}
-@media(max-height:430px){.pan table{font-size:15px;margin:4px 0 8px;border-spacing:0 2px}.pan h2{font-size:24px;margin-bottom:2px}#crea button{padding:9px 16px}input[type=text]{padding:7px 12px}label{margin:5px 0 3px}#cmd button{margin:0}#tl{width:104px}#map{width:104px;height:104px}#zone{font-size:13px}#tc{font-size:15px}#say,#tip{font-size:15px}#money{font-size:19px}}
+@media(max-height:430px){#main button.s{display:inline-block;min-width:0;width:147px;margin-right:6px}#main button.s#inst{display:none}.inst #main button.s#inst{display:block;width:300px}.pan table{font-size:15px;margin:4px 0 8px;border-spacing:0 2px}.pan h2{font-size:24px;margin-bottom:2px}#crea button{padding:9px 16px}input[type=text]{padding:7px 12px}label{margin:5px 0 3px}#cmd button{margin:0}#tl{width:104px}#map{width:104px;height:104px}#zone{font-size:13px}#tc{font-size:15px}#say,#tip{font-size:15px}#money{font-size:19px}}
 </style>
 </head>
 <body>
@@ -97,7 +100,7 @@ label{display:block;font-size:16px;margin:8px 0 4px}input[type=range]{width:240p
 <div id="carte"><canvas id="kc"></canvas><h2>Carte de Kinshasa</h2><button id="kf">Fermer</button><div id="kz"><button id="kp" aria-label="Agrandir">+</button><button id="km" aria-label="Réduire">−</button></div><div id="ki"><div><b></b><span></span></div><button id="ky">Y aller</button></div></div>
 <div class="ov on" id="menu"><div class="pan">
   <section id="main" class="on"><h1>Kin<br>Boulevard</h1>
-    <button id="cont">Continuer</button><button id="neuf">Nouvelle partie</button><button class="s" data-p="cmd">Commandes</button><button class="s" data-p="regl">Réglages</button></section>
+    <button id="cont">Continuer</button><button id="neuf">Nouvelle partie</button><button class="s" data-p="cmd">Commandes</button><button class="s" data-p="regl">Réglages</button><button class="s" id="inst">Installer le jeu</button></section>
   <section id="crea"><h2>Qui es-tu ?</h2>
     <label for="nom">Ton nom</label><input type="text" id="nom" maxlength="16" autocomplete="off" placeholder="Écris ton nom">
     <label>Ton allure</label><button class="s on" data-g="h">Chemise et pantalon</button><button class="s" data-g="f">Chemise et jupe</button>
@@ -120,12 +123,18 @@ label{display:block;font-size:16px;margin:8px 0 4px}input[type=range]{width:240p
     <tr class="mob"><td>Courir</td><td>Un appui pour courir, un autre pour marcher</td></tr>
     <tr class="mob"><td>Dans le bus</td><td>Descendre, parler, accélérer</td></tr>
   </table><button class="s" data-p="main">Retour</button></section>
+  <section id="iph"><h2>Installer le jeu</h2>
+    <p id="iphm">Dans Safari, touche le bouton <b>Partager</b> <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffc21a" stroke-width="2" style="vertical-align:-4px"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>, puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</p>
+    <p>Ouvre ensuite Kin Blvd depuis ton écran d’accueil, une première fois avec Internet. Après, tu joues même sans connexion.</p>
+    <p id="iphs">Attention : ta partie d’ici ne te suit pas dans l’appli, tu y commences une nouvelle partie.</p>
+    <button class="s" data-p="main">Retour</button></section>
   <section id="regl"><h2>Réglages</h2>
     <button class="s" id="rg">Mode gaucher : non</button><button class="s" id="rs">Son : oui</button>
     <label for="rk">Taille des boutons</label><input type="range" id="rk" min="80" max="120" step="5">
     <label for="ro">Opacité des boutons</label><input type="range" id="ro" min="40" max="100" step="5">
-    <p></p><button class="s" data-p="main">Retour</button></section>
+    <p id="ver"></p><button class="s" data-p="main">Retour</button></section>
 </div></div>
+<button id="maj">Nouvelle version disponible<small>Touche ici pour recharger. Ta partie est gardée.</small></button>
 <div id="rot"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 8a10 10 0 0 0 0 8M21 8a10 10 0 0 1 0 8"/></svg><div>Tourne ton téléphone à l’horizontale</div><button class="s" id="vert">Jouer quand même en vertical</button></div>
 <script>
 'use strict';
@@ -436,7 +445,7 @@ const JOUR=()=>({mange:0,travail:0,arr:0,gain:0,dep:{},eau:0,range:0,verre:0,neg
 const NEUF=()=>({v:3,nom:'',look:'h',commune:'Lemba',metier:'bureau',jour:1,h:ECO.lever,x:DEP.x,z:DEP.z,money:ECO.depart,faim:40,fat:90,env:0,arriere:0,dette:0,detteJ:0,mauvais:0,sac:{pain:0,eau:0,prov:0},docs:{carte:1,service:1},rel:{patron:50,boutique:50,voisine:50,ami:50,receveur:50,collegue:50,famille:50},gps:null,vus:[],absent:0,retards:0,appel:-9,partage:-9,j:JOUR(),fini:0,
  /* gardé pour l'étape 2 */mi:0,eng:0,paras:0,rides:0,ko:0,arm:0,w:[1,0,0,0,0,0],am:[0,0,0,0,0,0]});
 const save=NEUF();let existe=false,vieux=null;
-try{const o=JSON.parse(localStorage.kinblvd3||'null');if(o&&o.v===3&&o.nom){Object.assign(save,o);existe=true}}catch(e){}
+for(const k of['kinblvd3','kinblvd3_secours'])if(!existe)try{const o=JSON.parse(localStorage[k]||'null');if(o&&o.v===3&&o.nom){Object.assign(save,o);existe=true}}catch(e){}
 if(!existe)try{const o=JSON.parse(localStorage.kinblvd||'null');if(o&&o.money!=null)vieux=o}catch(e){}
 function reprendreVieux(){if(!vieux)return;for(const k of['mi','eng','paras','rides','ko','arm','w','am'])if(vieux[k]!=null)save[k]=vieux[k];save.money=Math.round(clamp(vieux.money,ECO.depart,ECO.plafond)/100)*100;vieux=null}
 const store=()=>{if(!running||dlg&&dm===2)return;save.h=hour;if(pl.pass){const p=pl.pass.dir==='go'?STL:STG;save.x=p.x;save.z=p.z;save.j.ticket=pl.pass.dir}else{const q=pl.in?INT[pl.in].sort:[pl.x,pl.z];save.x=q[0];save.z=q[1]}try{localStorage.kinblvd3=JSON.stringify(save)}catch(e){}};
@@ -754,6 +763,19 @@ const REG={g:0,k:100,o:80,s:1};try{Object.assign(REG,JSON.parse(localStorage.kin
 function regler(){document.body.classList.toggle('gau',!!REG.g);const s=document.documentElement.style;s.setProperty('--k',REG.k/100);s.setProperty('--op',REG.o/100);$('#rg').textContent='Mode gaucher : '+(REG.g?'oui':'non');$('#rs').textContent='Son : '+(REG.s?'oui':'non');$('#rk').value=REG.k;$('#ro').value=REG.o;if(ac)mast.gain.value=REG.s?.5:0;try{localStorage.kinblvd_reglages=JSON.stringify(REG)}catch(e){}}
 $('#rg').onclick=()=>{REG.g^=1;regler()};$('#rs').onclick=()=>{REG.s^=1;regler()};$('#rk').oninput=e=>{REG.k=+e.target.value;regler()};$('#ro').oninput=e=>{REG.o=+e.target.value;regler()};$('#vert').onclick=()=>document.body.classList.add('vert');regler();page('main');
 document.addEventListener('visibilitychange',()=>{if(document.hidden){carteF();store();if(running&&!paused)pause()}});addEventListener('pagehide',()=>store());
+/* ===== appli installable, hors ligne, mises à jour (voir sw.js) ===== */
+{const cl=document.body.classList,ua=navigator.userAgent,pose=navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,ici=self!==top,ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,ffa=/Android.*Firefox/.test(ua);let inv=null;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(!pose){inv=e;cl.add('inst')}});addEventListener('appinstalled',()=>{inv=null;cl.remove('inst')});
+ if(!pose&&!ici&&(ios||ffa))cl.add('inst');if(ffa){$('#iphm').innerHTML='Touche le menu <b>⋮</b> du navigateur, puis <b>Installer</b> ou <b>Ajouter à l’écran d’accueil</b>.';$('#iphs').textContent=''}
+ $('#inst').onclick=async()=>{if(!inv)return page('iph');const q=inv;inv=null;cl.remove('inst');q.prompt();const r=await q.userChoice;if(r.outcome==='accepted'&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
+ /* pas sur l'ordinateur de développement, sauf avec ?pwa */
+ if('serviceWorker'in navigator&&!ici&&(location.protocol==='https:'||/[?&]pwa/.test(location.search))){const sw=navigator.serviceWorker;let neuf=null,clic=false,vu=0;
+  const dispo=w=>{neuf=w;cl.add('maj');if(running&&!paused)say('Nouvelle version disponible : mets en pause pour l’installer.',4)};
+  sw.addEventListener('controllerchange',()=>{if(clic)location.reload()});sw.addEventListener('message',e=>{if(e.data&&e.data.version)$('#ver').textContent='Version '+e.data.version+', jouable sans connexion'});
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{if(r.waiting&&sw.controller)dispo(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&sw.controller)dispo(w)})});
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-vu>6e5){vu=Date.now();r.update().catch(()=>{})}})}).catch(()=>{});
+  sw.ready.then(r=>r.active.postMessage('version'));
+  $('#maj').onclick=()=>{store();try{if(localStorage.kinblvd3)localStorage.kinblvd3_secours=localStorage.kinblvd3}catch(e){}clic=true;$('#maj').textContent='Mise à jour…';if(neuf&&neuf.state==='installed')neuf.postMessage('installer');else location.reload()}}}
 
 /* ===== marche ===== */
 let flash=0,down=0;

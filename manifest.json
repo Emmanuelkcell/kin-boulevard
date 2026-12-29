@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Kin Boulevard",
+  "short_name": "Kin Blvd",
+  "description": "Une journée à Kinshasa : trouver à manger, prendre le bus, travailler à Gombe et rentrer à Lemba.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0d1420",
+  "theme_color": "#ffc21a",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
